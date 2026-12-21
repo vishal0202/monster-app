@@ -1,0 +1,132 @@
+@if (status() === 'success' && submitted(); as sent) {
+  <mat-card class="card" appearance="outlined">
+    <mat-card-content class="success">
+      <mat-icon class="success-icon" aria-hidden="true">check_circle</mat-icon>
+      <h2 role="status">You're all set!</h2>
+      <p>We've received your flight details. There's nothing else you need to do.</p>
+
+      <dl class="summary">
+        <dt>Airline</dt>
+        <dd>{{ sent.airline }}</dd>
+        <dt>Flight number</dt>
+        <dd>{{ sent.flightNumber }}</dd>
+        <dt>Arrival</dt>
+        <dd>{{ sent.arrivalDate | date: 'fullDate' }} at {{ sent.arrivalTime }}</dd>
+        <dt>Guests</dt>
+        <dd>{{ sent.numOfGuests }}</dd>
+        @if (sent.comments) {
+          <dt>Comments</dt>
+          <dd>{{ sent.comments }}</dd>
+        }
+      </dl>
+    </mat-card-content>
+    <mat-card-actions align="end">
+      <button matButton type="button" (click)="signOut()">Sign out</button>
+      <button matButton="filled" type="button" (click)="submitAnother()">
+        Submit another flight
+      </button>
+    </mat-card-actions>
+  </mat-card>
+} @else {
+  <mat-card class="card" appearance="outlined">
+    <mat-card-header>
+      <mat-card-title>Your arrival flight</mat-card-title>
+      <mat-card-subtitle>Let us know when you land so we can welcome you</mat-card-subtitle>
+    </mat-card-header>
+
+    <mat-card-content>
+      <form [formGroup]="form" (ngSubmit)="submit()" class="form">
+        <div class="row">
+          <mat-form-field>
+            <mat-label>Airline</mat-label>
+            <input matInput formControlName="airline" autocomplete="off" />
+            @if (form.controls.airline.hasError('required')) {
+              <mat-error>Airline is required.</mat-error>
+            } @else if (form.controls.airline.hasError('maxlength')) {
+              <mat-error>Airline must be 100 characters or fewer.</mat-error>
+            }
+          </mat-form-field>
+
+          <mat-form-field>
+            <mat-label>Flight number</mat-label>
+            <input matInput formControlName="flightNumber" autocomplete="off" />
+            <mat-hint>e.g. AA 1234</mat-hint>
+            @if (form.controls.flightNumber.hasError('required')) {
+              <mat-error>Flight number is required.</mat-error>
+            } @else if (form.controls.flightNumber.hasError('pattern')) {
+              <mat-error>Enter a valid flight number, e.g. AA 1234.</mat-error>
+            }
+          </mat-form-field>
+        </div>
+
+        <div class="row">
+          <mat-form-field>
+            <mat-label>Arrival date</mat-label>
+            <input matInput [matDatepicker]="picker" [min]="today" formControlName="arrivalDate" />
+            <mat-datepicker-toggle matIconSuffix [for]="picker" />
+            <mat-datepicker #picker />
+            <mat-hint>MM/DD/YYYY</mat-hint>
+            @if (form.controls.arrivalDate.hasError('matDatepickerParse')) {
+              <mat-error>Enter a valid date.</mat-error>
+            } @else if (form.controls.arrivalDate.hasError('required')) {
+              <mat-error>Arrival date is required.</mat-error>
+            } @else if (form.controls.arrivalDate.hasError('matDatepickerMin')) {
+              <mat-error>Arrival date can't be in the past.</mat-error>
+            }
+          </mat-form-field>
+
+          <mat-form-field>
+            <mat-label>Arrival time</mat-label>
+            <input matInput type="time" formControlName="arrivalTime" />
+            @if (form.controls.arrivalTime.hasError('required')) {
+              <mat-error>Arrival time is required.</mat-error>
+            }
+          </mat-form-field>
+        </div>
+
+        <mat-form-field>
+          <mat-label>Number of guests</mat-label>
+          <input matInput type="number" min="1" step="1" formControlName="numOfGuests" />
+          @if (form.controls.numOfGuests.hasError('required')) {
+            <mat-error>Number of guests is required.</mat-error>
+          } @else if (
+            form.controls.numOfGuests.hasError('min') ||
+            form.controls.numOfGuests.hasError('pattern')
+          ) {
+            <mat-error>Enter a whole number of at least 1.</mat-error>
+          }
+        </mat-form-field>
+
+        <mat-form-field>
+          <mat-label>Comments (optional)</mat-label>
+          <textarea matInput rows="3" formControlName="comments"></textarea>
+          <mat-hint align="end">{{ form.controls.comments.value.length }} / 500</mat-hint>
+          @if (form.controls.comments.hasError('maxlength')) {
+            <mat-error>Comments must be 500 characters or fewer.</mat-error>
+          }
+        </mat-form-field>
+
+        @if (status() === 'error') {
+          <div class="error" role="alert">
+            <mat-icon aria-hidden="true">error</mat-icon>
+            <span>{{ error() }}</span>
+          </div>
+        }
+
+        <button
+          matButton="filled"
+          type="submit"
+          class="submit"
+          [disabled]="status() === 'submitting'"
+        >
+          @if (status() === 'submitting') {
+            <mat-spinner diameter="20" />
+            Submitting…
+          } @else {
+            Submit flight details
+          }
+        </button>
+      </form>
+    </mat-card-content>
+  </mat-card>
+}
