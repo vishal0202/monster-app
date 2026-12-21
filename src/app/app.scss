@@ -4,6 +4,25 @@
   color: var(--mat-sys-on-primary);
 }
 
+.spacer {
+  flex: 1;
+}
+
+.user {
+  font: var(--mat-sys-body-medium);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+
+  @media (max-width: 600px) {
+    display: none;
+  }
+}
+
+.sign-out {
+  color: inherit;
+}
+
 .content {
   display: flex;
   justify-content: center;

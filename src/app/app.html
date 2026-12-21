@@ -1,6 +1,14 @@
 <mat-toolbar class="toolbar">
   <mat-icon aria-hidden="true">flight_land</mat-icon>
   <span>{{ title }}</span>
+  <span class="spacer"></span>
+  @if (user(); as user) {
+    <span class="user">{{ user.displayName || user.email }}</span>
+    <button matButton class="sign-out" (click)="signOut()">
+      <mat-icon>logout</mat-icon>
+      Sign out
+    </button>
+  }
 </mat-toolbar>
 
 <main class="content">

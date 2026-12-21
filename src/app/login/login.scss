@@ -1,0 +1,32 @@
+.card {
+  width: 100%;
+  max-width: 400px;
+  overflow: hidden;
+}
+
+.form {
+  display: flex;
+  flex-direction: column;
+  margin-top: 16px;
+}
+
+.error {
+  margin: 0 0 16px;
+  color: var(--mat-sys-error);
+}
+
+.divider {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin: 16px 0;
+  color: var(--mat-sys-on-surface-variant);
+
+  mat-divider {
+    flex: 1;
+  }
+}
+
+.full-width {
+  width: 100%;
+}
