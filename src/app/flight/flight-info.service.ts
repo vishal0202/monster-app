@@ -59,5 +59,5 @@ function toMessage(error: unknown): string {
   }
   console.error('Flight info submission failed', error);
   const reference = error instanceof HttpErrorResponse ? ` (error ${error.status})` : '';
-  return `Something went wrong on our side and your flight details weren’t saved${reference}. Please try again later, or contact the administrator at admin@monster.com if the problem continues.`;
+  return `Something went wrong on our side and your flight details weren’t saved${reference}. Please try again later, or contact the administrator at admin@monsterrg.com if the problem continues.`;
 }
