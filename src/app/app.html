@@ -1,5 +1,8 @@
 <mat-toolbar class="toolbar">
-  <mat-icon aria-hidden="true">flight_land</mat-icon>
+  <picture>
+    <source srcset="assets/monster-logo.svg" type="image/svg+xml" />
+    <img class="logo" src="assets/monster-logo.png" alt="Monster Reservations Group" />
+  </picture>
   <span>{{ title }}</span>
   <span class="spacer"></span>
   @if (user(); as user) {
