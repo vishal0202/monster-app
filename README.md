@@ -1,59 +1,47 @@
-# MonsterApp
+# Guest Flight Details
 
-This project was generated using [Angular CLI](https://github.com/angular/angular-cli) version 22.3.2.
+A small Angular app where resort guests sign in and submit their arrival flight details.
 
-## Development server
+- **Live app:** https://monster-app-71e75.web.app
 
-To start a local development server, run:
+## What it does
 
-```bash
-ng serve
+1. **Sign in** with email/password or Google (Firebase Authentication). The flight form is protected by a route guard, so signed-out visitors are always sent to the login page. Sign Up is intentionally left out because the brief only requires authentication. Reviewers can use the test account or Google sign-in.
+2. **Enter flight details:** airline, flight number, arrival date and time, number of guests and optional comments, all validated in the form.
+3. **Submit:** the app POSTs the details to the flight info API with the required `token` and `candidate` headers.
+4. **Get a clear result:** a confirmation screen ("You're all set!") summarizes what was sent. If the request fails, an error banner explains why and keeps the guest's input so they can retry.
+
+## Stack
+
+- Angular 22
+- Reactive Forms (typed)
+- Angular Material (Material 3)
+- Firebase JS SDK (Authentication) and Firebase Hosting
+
+## Project structure
+
+```
+src/
+  environments/environment.ts   Firebase config and flight API settings
+  app/
+    app.*                       Shell: toolbar (user and sign out) and router outlet
+    app.routes.ts               /login, /flight (guarded); everything else goes to /flight
+    auth/
+      auth.service.ts           Firebase sign-in, sign-out, current user, friendly errors
+      auth.guard.ts             authGuard (signed in only), guestGuard (signed out only)
+    login/                      Login page (email/password and Google)
+    flight/
+      flight-info.ts            FlightInfoPayload interface (API contract) and form types
+      flight-info.service.ts    Builds the payload and POSTs it to the API
+      flight-form.*             Flight form, submitting state, success and error views
 ```
 
-Once the server is running, open your browser and navigate to `http://localhost:4200/`. The application will automatically reload whenever you modify any of the source files.
+## Running locally
 
-## Code scaffolding
-
-Angular CLI includes powerful code scaffolding tools. To generate a new component, run:
+Requires Node 22.22+ and npm.
 
 ```bash
-ng generate component component-name
+npm install
+npm start          # http://localhost:4200
 ```
 
-For a complete list of available schematics (such as `components`, `directives`, or `pipes`), run:
-
-```bash
-ng generate --help
-```
-
-## Building
-
-To build the project run:
-
-```bash
-ng build
-```
-
-This will compile your project and store the build artifacts in the `dist/` directory. By default, the production build optimizes your application for performance and speed.
-
-## Running unit tests
-
-To execute unit tests with the [Vitest](https://vitest.dev/) test runner, use the following command:
-
-```bash
-ng test
-```
-
-## Running end-to-end tests
-
-For end-to-end (e2e) testing, run:
-
-```bash
-ng e2e
-```
-
-Angular CLI does not come with an end-to-end testing framework by default. You can choose one that suits your needs.
-
-## Additional Resources
-
-For more information on using the Angular CLI, including detailed command references, visit the [Angular CLI Overview and Command Reference](https://angular.dev/tools/cli) page.
