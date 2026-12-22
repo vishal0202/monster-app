@@ -48,15 +48,16 @@ function toIsoDate(date: Date): string {
   return `${date.getFullYear()}-${month}-${day}`;
 }
 
+/**
+ * Any failure that is not in the hands of customer will fail gracefully 
+ * and provides contact information for the administrator. 
+ * The raw server response goes to the console.
+ */
 function toMessage(error: unknown): string {
-  if (error instanceof HttpErrorResponse) {
-    if (error.status === 0) {
-      return 'We couldn’t reach the server. Check your connection and try again.';
-    }
-    const detail = typeof error.error === 'string' ? error.error.trim() : '';
-    return detail
-      ? `Submission failed (${error.status}): ${detail}`
-      : `Submission failed (${error.status}). Please try again.`;
+  if (error instanceof HttpErrorResponse && error.status === 0) {
+    return 'We couldn’t reach the server. Check your connection and try again.';
   }
-  return 'Submission failed. Please try again.';
+  console.error('Flight info submission failed', error);
+  const reference = error instanceof HttpErrorResponse ? ` (error ${error.status})` : '';
+  return `Something went wrong on our side and your flight details weren’t saved${reference}. Please try again later, or contact the administrator at admin@monster.com if the problem continues.`;
 }
